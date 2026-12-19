@@ -1,4 +1,6 @@
+#!/usr/bin/env python3
 from time import perf_counter, sleep
+
 
 class DaysOfChristmas:
     def __init__(self, day: int, nouns: list[str]):
@@ -17,9 +19,9 @@ class DaysOfChristmas:
                 sleep(remaining)
         print()
 
-
     def return_text(self, index: int, word: str) -> str:
-        gift = ""
+        if not word:
+            return self.words
 
         if index == 1:
             gift = f" a {word}"
@@ -42,13 +44,16 @@ class DaysOfChristmas:
             self.words = gift + self.words
         return self.words
 
-    def run(self):
+    def run(self) -> None:
         for i, w in zip(range(1, self.day + 1), self.nouns[: self.day]):
-            self.typewriter(f"On the {i} day of christmas, my true love gave to me{self.return_text(i, w)}")
+            self.typewriter(
+                f"On the {i} day of christmas, my true love gave to me{self.return_text(i, w)}"
+            )
+
 
 if __name__ == "__main__":
-    with open("nouns.txt") as f:
-        nouns = f.read().splitlines()
+    with open("nouns.txt", encoding="utf-8") as f:
+        nouns = [line.strip() for line in f if line.strip()]
 
     while True:
         try:
@@ -56,11 +61,12 @@ if __name__ == "__main__":
         except ValueError:
             times = 1
 
-        DaysOfChristmas(times, nouns).run()
+        DaysOfChristmas(max(1, times), nouns).run()
 
-        if input("Continue (y/n) ") == "y":
+        choice = input("Continue (y/n) ").strip().lower()
+        if choice == "y":
             continue
-        elif input("Continue (y/n) ") == "n":
+        elif choice == "n":
             break
         else:
             raise ValueError("Incorrect input")
