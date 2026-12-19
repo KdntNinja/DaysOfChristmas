@@ -12,3 +12,7 @@ Simple project for school to do the 12 days of Christmas then continues on with 
 ```bash
 python main.py
 ```
+
+## Licence
+
+MIT license.
