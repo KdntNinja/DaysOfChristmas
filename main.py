@@ -5,7 +5,11 @@ class DaysOfChristmas:
         self.words = ""
 
     def return_text(self, index: int, word: str) -> str:
-        if index <= 5:
+        gift = ""
+
+        if index == 1:
+            gift = f" a {word}"
+        elif index <= 5:
             gift = f" {index} {word}"
         else:
             match word[-1]:
@@ -18,7 +22,10 @@ class DaysOfChristmas:
                 case _:
                     gift = f" {index} {word}s {word}ing"
 
-        self.words = gift + self.words
+        if index == 2:
+            self.words = gift + " and" + self.words
+        else:
+            self.words = gift + self.words
         return self.words
 
     def run(self):
