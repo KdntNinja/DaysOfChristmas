@@ -1,8 +1,22 @@
+from time import perf_counter, sleep
+
 class DaysOfChristmas:
     def __init__(self, day: int, nouns: list[str]):
         self.day = day
         self.nouns = nouns
         self.words = ""
+
+    @staticmethod
+    def typewriter(text: str, delay: float = 0.03) -> None:
+        next_time = perf_counter()
+        for char in text:
+            print(char, end="", flush=True)
+            next_time += delay
+            remaining = next_time - perf_counter()
+            if remaining > 0:
+                sleep(remaining)
+        print()
+
 
     def return_text(self, index: int, word: str) -> str:
         gift = ""
@@ -30,14 +44,23 @@ class DaysOfChristmas:
 
     def run(self):
         for i, w in zip(range(1, self.day + 1), self.nouns[: self.day]):
-            print(f"On the {i} day of christmas, my true love gave to me{self.return_text(i, w)}")
+            self.typewriter(f"On the {i} day of christmas, my true love gave to me{self.return_text(i, w)}")
 
 if __name__ == "__main__":
     with open("nouns.txt") as f:
         nouns = f.read().splitlines()
-    try:
-        times = int(input("How many days of christmas? "))
-    except ValueError:
-        times = 1
 
-    DaysOfChristmas(times, nouns).run()
+    while True:
+        try:
+            times = int(input("How many days of christmas? "))
+        except ValueError:
+            times = 1
+
+        DaysOfChristmas(times, nouns).run()
+
+        if input("Continue (y/n) ") == "y":
+            continue
+        elif input("Continue (y/n) ") == "n":
+            break
+        else:
+            raise ValueError("Incorrect input")
